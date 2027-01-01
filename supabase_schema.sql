@@ -22,6 +22,9 @@ create table if not exists public.quadfind_items (
 
 alter table public.quadfind_items enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.quadfind_items to anon, authenticated;
+
 drop policy if exists "Public read quadfind_items" on public.quadfind_items;
 create policy "Public read quadfind_items"
   on public.quadfind_items for select
