@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuadFind — Campus Lost &amp; Found</title>
-  <meta name="description" content="Report lost belongings, browse found items, and reunite items with their owners across campus." />
+  <title>QuadFind — IIIT Vadodara - International Campus Diu Lost &amp; Found</title>
+  <meta name="description" content="Report lost belongings, browse found items, and reunite items with their owners at IIIT Vadodara - International Campus Diu." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -394,6 +394,277 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       margin: 10px 0 0;
       line-height: 1.5;
+    }
+
+    /* Match badge & smart matching panel */
+    .card-flag.match {
+      background: #e6f0ec;
+      color: var(--accent);
+      border: 1px solid #b7d3c8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .matches-box {
+      background: #f2f7f5;
+      border: 1px solid #c9dfd6;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .matches-box h4 {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .match-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .match-item-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .match-item-meta {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+    }
+
+    .match-score {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Share / QR actions bar */
+    .detail-utility-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    /* PIN Modal */
+    .pin-note {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin: 0 0 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      font-size: 1.25rem;
+      letter-spacing: 0.35em;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-weight: 700;
+    }
+
+    .pin-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(27, 84, 64, 0.12);
+    }
+
+    .pin-error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    .pin-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .field-hint {
+      font-size: 0.77rem;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    /* Printable QR Poster */
+    .poster-sheet {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      color: #17211d;
+    }
+
+    .poster-banner {
+      padding: 16px 20px;
+      text-align: center;
+      color: #ffffff;
+      background: #1b5440;
+    }
+
+    .poster-banner.is-lost {
+      background: #a44c06;
+    }
+
+    .poster-banner.is-found {
+      background: #135a39;
+    }
+
+    .poster-banner.is-returned {
+      background: #45525c;
+    }
+
+    .poster-college {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-bottom: 4px;
+    }
+
+    .poster-status {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .poster-body {
+      padding: 20px;
+    }
+
+    .poster-media {
+      height: 190px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .poster-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .poster-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+
+    .poster-desc {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: #3a4742;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border-top: 1px dashed #cbc4b6;
+      padding-top: 14px;
+    }
+
+    .poster-meta {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #2f3b36;
+    }
+
+    .poster-qr-wrap {
+      text-align: center;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .poster-qr-wrap img {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 4px;
+    }
+
+    .poster-qr-cap {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #posterPrintArea,
+      #posterPrintArea * {
+        visibility: visible !important;
+      }
+      #posterPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 185mm !important;
+        margin: 0 auto !important;
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+      }
+      .modal-backdrop {
+        background: #fff !important;
+        position: static !important;
+        padding: 0 !important;
+      }
     }
 
     /* Main */
@@ -1659,7 +1930,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">QuadFind</span>
-          <span class="brand-sub">Campus Lost &amp; Found</span>
+          <span class="brand-sub">IIITV-ICD &middot; Lost &amp; Found</span>
         </span>
       </button>
 
@@ -1696,10 +1967,10 @@
                   <circle cx="12" cy="12" r="9"/>
                   <path d="m9 12 2 2 4-4"/>
                 </svg>
-                Community Bulletin
+                IIIT Vadodara &middot; International Campus Diu
               </div>
               <h1 id="hero-heading">Reuniting lost things across campus.</h1>
-              <p class="hero-lead">Search items turned in to campus desks or posted by fellow students and staff. Found something lying around? Post it in under a minute.</p>
+              <p class="hero-lead">Search items turned in to IIITV-ICD desks or posted by fellow students and staff. Found something lying around? Post it in under a minute.</p>
             </div>
 
             <div class="stats-strip" role="group" aria-label="Live campus item summary">
@@ -1821,7 +2092,7 @@
           <ul class="tips-list">
             <li><strong>Protect IDs and cards:</strong> Never post full student ID numbers, bank card digits, or home addresses in public descriptions.</li>
             <li><strong>Keep one detail private:</strong> If you found a wallet, laptop, or set of keys, withhold one small identifying mark to confirm ownership later.</li>
-            <li><strong>Prefer official desks:</strong> High-value items (phones, laptops, passports, wallets) should be turned in to the Campus Safety Office or Main Library Circulation Desk.</li>
+            <li><strong>Prefer official desks:</strong> High-value items (phones, laptops, ID cards, wallets) should be turned in to the Security / Main Gate Desk or Admin Block Reception.</li>
             <li id="storageNoticeItem"><strong>Sync notice:</strong> Checking live database connection…</li>
           </ul>
         </div>
@@ -1895,10 +2166,10 @@
               <label for="itemCustody" class="form-label">Where is the item right now?</label>
               <select id="itemCustody" class="form-control">
                 <option value="With me — message to arrange pickup">With me — message to arrange pickup</option>
-                <option value="Student Union Info Desk">Turned in: Student Union Info Desk</option>
-                <option value="Main Library Circulation Desk">Turned in: Main Library Circulation Desk</option>
-                <option value="Campus Safety Office">Turned in: Campus Safety Office</option>
-                <option value="Recreation Center Front Desk">Turned in: Recreation Center Front Desk</option>
+                <option value="Admin Block Reception">Turned in: Admin Block Reception</option>
+                <option value="Security / Main Gate Desk">Turned in: Security / Main Gate Desk</option>
+                <option value="Library Desk">Turned in: Library Desk</option>
+                <option value="Hostel Warden / Office">Turned in: Hostel Warden / Office</option>
               </select>
             </div>
 
@@ -1936,8 +2207,15 @@
 
             <div class="form-group" data-field="contactEmail">
               <label for="contactEmail" class="form-label">Campus email *</label>
-              <input type="email" id="contactEmail" class="form-control" placeholder="you@university.edu" maxlength="80" required />
+              <input type="email" id="contactEmail" class="form-control" placeholder="rollno@iiitvadodara.ac.in" maxlength="80" required />
               <span class="form-error">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-group full" id="reportPinGroup" data-field="pin">
+              <label for="itemPin" class="form-label">Manage PIN (4–6 digits) *</label>
+              <input type="password" id="itemPin" class="form-control" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" placeholder="e.g., 1234" autocomplete="new-password" />
+              <span class="field-hint">Save this PIN — only you (or the campus Admin) can edit, mark reunited, or delete this report.</span>
+              <span class="form-error">Please enter a 4 to 6 digit numeric PIN.</span>
             </div>
           </div>
 
@@ -1978,6 +2256,53 @@
     </div>
   </div>
 
+  <!-- PIN VERIFICATION MODAL -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-dialog" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="pinModalTitle">Enter Manage PIN</h2>
+        <button type="button" class="modal-close" data-close-modal="pinModal" aria-label="Close PIN dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="pin-note" id="pinModalDesc">Enter this report's PIN or the Admin PIN to continue.</p>
+        <form id="pinForm" novalidate>
+          <label for="pinVerifyInput" class="sr-only">PIN code</label>
+          <input type="password" id="pinVerifyInput" class="pin-input" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" />
+          <div class="pin-error" id="pinErrorMsg" role="alert"></div>
+          <label class="pin-remember">
+            <input type="checkbox" id="pinRememberAdmin" />
+            <span>Remember Admin PIN for this browser session</span>
+          </label>
+          <div class="form-actions" style="margin-top:16px;">
+            <button type="button" class="btn btn-ghost" data-close-modal="pinModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="pinSubmitBtn">Verify &amp; Continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE QR POSTER MODAL -->
+  <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-dialog" style="max-width: 560px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="posterModalTitle">Printable QR Poster</h2>
+        <button type="button" class="modal-close" data-close-modal="posterModal" aria-label="Close poster dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="posterPrintArea" class="poster-sheet"></div>
+        <div class="form-actions" style="margin-top:16px; justify-content:space-between;">
+          <button type="button" class="btn btn-secondary btn-sm" id="posterCopyLinkBtn">Copy Share Link</button>
+          <button type="button" class="btn btn-primary btn-sm" id="posterPrintBtn">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
   <script>
@@ -1997,6 +2322,12 @@
 
       const STORAGE_KEY = "quadfind_items_v1";
       const BOOKMARKS_KEY = "quadfind_bookmarks_v1";
+      const ADMIN_SESSION_KEY = "quadfind_iiitvicd_admin_unlocked";
+
+      // College & Admin Config (edit names/desks here anytime)
+      const COLLEGE_NAME = "IIIT Vadodara - International Campus Diu";
+      const COLLEGE_SHORT = "IIITV-ICD";
+      const ADMIN_PIN_HASH = "0f680b31e7c1fb9d96e3e48dd14076181a009a9ed952c97a1e9d02c1067ad712";
 
       const CATEGORIES = [
         { id: "electronics", label: "Electronics" },
@@ -2010,53 +2341,54 @@
       ];
 
       const LOCATIONS = [
-        "Main Library",
-        "Student Union",
-        "Science Hall",
-        "Engineering Quad",
-        "Dining Commons",
-        "Recreation Center",
-        "North Auditorium",
-        "Residence Halls",
-        "Shuttle Stop B"
+        "Academic Block",
+        "Library",
+        "Computer Labs",
+        "Hostel",
+        "Mess / Canteen",
+        "Auditorium / Seminar Hall",
+        "Sports Ground",
+        "Admin Block",
+        "Main Gate / Parking",
+        "Other Campus Area"
       ];
 
       const DESKS = [
         {
-          id: "union",
-          name: "Student Union Info Desk",
-          building: "Student Union",
-          room: "Main Atrium, Ground Floor",
-          hours: "Mon–Fri 8:00 AM – 9:00 PM · Sat–Sun 10:00 AM – 6:00 PM",
-          phone: "(555) 204-1120",
-          handles: "Everyday items, water bottles, hoodies, notebooks, umbrellas"
+          id: "admin",
+          name: "Admin Block Reception",
+          building: "Admin Block",
+          room: "Main Administrative Office",
+          hours: "Working days — during office hours",
+          phone: "In-person at Admin Block",
+          handles: "Student IDs, official documents, everyday items, inquiries"
+        },
+        {
+          id: "security",
+          name: "Security / Main Gate Desk",
+          building: "Main Gate / Parking",
+          room: "Main Gate Security Cabin",
+          hours: "Open 24×7",
+          phone: "In-person at Main Gate",
+          handles: "Phones, laptops, wallets, keys, high-value items"
         },
         {
           id: "library",
-          name: "Main Library Circulation Desk",
-          building: "Main Library",
-          room: "Entrance Lobby, Room 101",
-          hours: "Daily 7:30 AM – 11:00 PM",
-          phone: "(555) 204-1485",
-          handles: "Laptop chargers, glasses, textbooks, earbuds, flash drives"
+          name: "Library Desk",
+          building: "Library",
+          room: "Library Entrance Counter",
+          hours: "During library hours",
+          phone: "In-person at Library Desk",
+          handles: "Books, notebooks, chargers, glasses, bottles, earbuds"
         },
         {
-          id: "safety",
-          name: "Campus Safety Office",
-          building: "Engineering Quad",
-          room: "Security Annex, West Gate",
-          hours: "Open 24 hours, 7 days a week",
-          phone: "(555) 204-9911",
-          handles: "Phones, laptops, wallets, student IDs, passports, keys"
-        },
-        {
-          id: "rec",
-          name: "Recreation Center Front Desk",
-          building: "Recreation Center",
-          room: "Turnstile Check-In",
-          hours: "Mon–Fri 6:00 AM – 10:00 PM · Sat–Sun 8:00 AM – 8:00 PM",
-          phone: "(555) 204-1740",
-          handles: "Gym bags, towels, smartwatches, water bottles, locks"
+          id: "hostel",
+          name: "Hostel Warden / Office",
+          building: "Hostel",
+          room: "Hostel Office",
+          hours: "Check hostel office timings",
+          phone: "In-person at Hostel Office",
+          handles: "Hostel-area belongings, clothing, bags, room keys"
         }
       ];
 
@@ -2322,6 +2654,222 @@
       };
       let uploadedPhotoData = "";
       let openItemId = null;
+      let editingItemId = null;
+      let pinCallback = null;
+      let pinTargetItem = null;
+      let pinAdminOnly = false;
+      let deepLinkHandled = false;
+      let currentPosterItemId = null;
+      let schemaHasPinHash = true;
+
+      // Hashing & PIN helpers (Web Crypto SHA-256)
+      async function sha256Hex(text) {
+        const buf = new TextEncoder().encode(text);
+        const digest = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      async function hashAdminPin(pin) {
+        return sha256Hex(`quadfind-iiitvicd-admin:${String(pin).trim()}`);
+      }
+
+      async function hashItemPin(itemId, pin) {
+        return sha256Hex(`quadfind-iiitvicd-item:${itemId}:${String(pin).trim()}`);
+      }
+
+      function isAdminSessionUnlocked() {
+        try {
+          return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      function setAdminSessionUnlocked(unlocked) {
+        try {
+          if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+          else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        } catch {
+          // ignore
+        }
+      }
+
+      function requestAuthorizedAction(item, actionLabel, callback, adminOnly = false) {
+        if (isAdminSessionUnlocked()) {
+          callback();
+          return;
+        }
+        pinTargetItem = item;
+        pinAdminOnly = adminOnly || !item || !item.pinHash;
+        pinCallback = callback;
+
+        document.getElementById("pinModalTitle").textContent = pinAdminOnly ? "Admin PIN Required" : "Verify PIN";
+        document.getElementById("pinModalDesc").textContent = pinAdminOnly
+          ? `Enter the campus Admin PIN to ${actionLabel}.`
+          : `Enter the Manage PIN set for ${item.id} (or the Admin PIN) to ${actionLabel}.`;
+        document.getElementById("pinVerifyInput").value = "";
+        document.getElementById("pinErrorMsg").textContent = "";
+        document.getElementById("pinRememberAdmin").checked = false;
+        openModal("pinModal");
+        setTimeout(() => document.getElementById("pinVerifyInput").focus(), 60);
+      }
+
+      async function handlePinSubmit(e) {
+        e.preventDefault();
+        const entered = document.getElementById("pinVerifyInput").value.trim();
+        const errEl = document.getElementById("pinErrorMsg");
+        if (!entered) {
+          errEl.textContent = "Please enter a PIN.";
+          return;
+        }
+
+        const adminHash = await hashAdminPin(entered);
+        const isAdmin = adminHash === ADMIN_PIN_HASH;
+
+        let isReporter = false;
+        if (!pinAdminOnly && pinTargetItem && pinTargetItem.pinHash) {
+          const itemHash = await hashItemPin(pinTargetItem.id, entered);
+          isReporter = itemHash === pinTargetItem.pinHash;
+        }
+
+        if (!isAdmin && !isReporter) {
+          errEl.textContent = pinAdminOnly
+            ? "Incorrect Admin PIN."
+            : "Incorrect PIN. Use this report's PIN or the Admin PIN.";
+          return;
+        }
+
+        if (isAdmin && document.getElementById("pinRememberAdmin").checked) {
+          setAdminSessionUnlocked(true);
+        }
+
+        const cb = pinCallback;
+        pinCallback = null;
+        pinTargetItem = null;
+        closeModal("pinModal");
+        if (typeof cb === "function") cb();
+      }
+
+      // Smart Lost <-> Found matching engine
+      const MATCH_STOPWORDS = new Set([
+        "the", "and", "for", "with", "near", "from", "this", "that", "have",
+        "been", "very", "just", "into", "over", "some", "lost", "found", "item",
+        "please", "help", "call", "desk", "back", "there", "inside", "outside",
+        "left", "kept", "small", "large", "good", "like", "your", "mine", "also"
+      ]);
+
+      function extractKeywords(item) {
+        const text = `${item.title || ""} ${item.description || ""} ${item.spot || ""}`.toLowerCase();
+        const words = text.match(/[a-z0-9]{3,}/g) || [];
+        return new Set(words.filter((w) => !MATCH_STOPWORDS.has(w)));
+      }
+
+      function daysBetweenISO(a, b) {
+        if (!a || !b) return 999;
+        const t1 = Date.parse(a);
+        const t2 = Date.parse(b);
+        if (!Number.isFinite(t1) || !Number.isFinite(t2)) return 999;
+        return Math.abs(Math.round((t1 - t2) / (1000 * 60 * 60 * 24)));
+      }
+
+      function findPossibleMatches(targetItem, allItems) {
+        if (!targetItem || targetItem.status === "returned") return [];
+        const opposite = targetItem.status === "lost" ? "found" : "lost";
+        const targetKeys = extractKeywords(targetItem);
+
+        const scored = [];
+        allItems.forEach((candidate) => {
+          if (candidate.id === targetItem.id || candidate.status !== opposite) return;
+          let score = 0;
+
+          if (candidate.category === targetItem.category) score += 35;
+          if (candidate.location && targetItem.location && candidate.location === targetItem.location) score += 25;
+
+          const candKeys = extractKeywords(candidate);
+          let shared = 0;
+          targetKeys.forEach((kw) => {
+            if (candKeys.has(kw)) shared += 1;
+          });
+          score += Math.min(shared * 12, 35);
+
+          const gap = daysBetweenISO(targetItem.date, candidate.date);
+          if (gap <= 2) score += 10;
+          else if (gap <= 7) score += 5;
+
+          score = Math.min(score, 99);
+          if (score >= 45) {
+            scored.push({ item: candidate, score });
+          }
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        return scored.slice(0, 3);
+      }
+
+      // Shareable URL & QR poster helpers
+      function getItemShareUrl(id) {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        return `${base}?item=${encodeURIComponent(id)}`;
+      }
+
+      async function shareItemLink(item) {
+        const url = getItemShareUrl(item.id);
+        const shareText = `${statusLabel(item.status)} at ${COLLEGE_SHORT}: ${item.title} (${item.location})`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: `QuadFind — ${item.title}`, text: shareText, url });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("Share link copied to clipboard!");
+        } catch {
+          window.prompt("Copy this shareable link:", url);
+        }
+      }
+
+      function openPosterModal(item) {
+        currentPosterItemId = item.id;
+        const shareUrl = getItemShareUrl(item.id);
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(shareUrl)}`;
+        const bannerClass = item.status === "lost" ? "is-lost" : item.status === "found" ? "is-found" : "is-returned";
+        const headingText = item.status === "lost" ? "LOST ITEM" : item.status === "found" ? "FOUND ITEM" : "REUNITED";
+        const mediaHtml = item.photo
+          ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" />`
+          : `<div class="card-media-icon" aria-hidden="true">${CATEGORY_ICONS[item.category] || CATEGORY_ICONS.other}</div>`;
+
+        document.getElementById("posterPrintArea").innerHTML = `
+          <div class="poster-banner ${bannerClass}">
+            <div class="poster-college">${escapeHtml(COLLEGE_NAME)} &middot; QuadFind</div>
+            <div class="poster-status">${headingText}</div>
+          </div>
+          <div class="poster-body">
+            <div class="poster-media cat-${escapeHtml(item.category)}">${mediaHtml}</div>
+            <h3 class="poster-title">${escapeHtml(item.title)}</h3>
+            <p class="poster-desc">${escapeHtml(item.description)}</p>
+            <div class="poster-grid">
+              <div class="poster-meta">
+                <div><strong>Ref ID:</strong> ${escapeHtml(item.id)}</div>
+                <div><strong>Location:</strong> ${escapeHtml(item.location)}${item.spot ? ` &middot; ${escapeHtml(item.spot)}` : ""}</div>
+                <div><strong>Date:</strong> ${escapeHtml(formatFullDate(item.date))}</div>
+                <div><strong>Contact:</strong> ${escapeHtml(item.contactName)}</div>
+                <div><strong>Email:</strong> ${escapeHtml(item.contactEmail)}</div>
+                ${item.reward && item.status === "lost" ? `<div><strong>Reward:</strong> ${escapeHtml(item.reward)}</div>` : ""}
+              </div>
+              <div class="poster-qr-wrap">
+                <img src="${qrSrc}" alt="QR code for ${escapeHtml(item.id)}" />
+                <div class="poster-qr-cap">Scan to view / claim</div>
+              </div>
+            </div>
+          </div>
+        `;
+        openModal("posterModal");
+      }
 
       // Live Sync State
       let syncMode = hasCloudConfig() ? "connecting" : "local";
@@ -2350,14 +2898,15 @@
           contactEmail: row.contact_email || "",
           photo: row.photo || "",
           claims: Array.isArray(row.claims) ? row.claims : [],
+          pinHash: row.pin_hash || "",
           userCreated: Boolean(row.user_created),
           createdAt: Number(row.created_at) || Date.now(),
           updatedAt: Number(row.updated_at) || Number(row.created_at) || Date.now()
         };
       }
 
-      function itemToRow(item) {
-        return {
+      function itemToRow(item, includePinHash = true) {
+        const row = {
           id: item.id,
           status: item.status,
           title: item.title,
@@ -2376,6 +2925,10 @@
           created_at: item.createdAt,
           updated_at: item.updatedAt || item.createdAt
         };
+        if (includePinHash && schemaHasPinHash) {
+          row.pin_hash = item.pinHash || "";
+        }
+        return row;
       }
 
       function updateSyncUI() {
@@ -2393,13 +2946,13 @@
           pill.title = "Connected — updates sync live across all devices";
           banner.hidden = true;
           notice.innerHTML = "<strong>Live cloud sync:</strong> Reports, claims, and status updates are stored in a shared database and updated in real time across every student's laptop and phone.";
-          footer.innerHTML = "<strong>QuadFind</strong> &middot; Campus Lost &amp; Found Directory &middot; Live synced across all devices";
+          footer.innerHTML = `<strong>QuadFind</strong> &middot; ${escapeHtml(COLLEGE_NAME)} &middot; Live synced across all devices`;
         } else if (syncMode === "connecting") {
           text.textContent = "Connecting…";
           pill.title = "Connecting to shared live database";
           banner.hidden = true;
           notice.innerHTML = "<strong>Sync notice:</strong> Connecting to the shared campus database…";
-          footer.innerHTML = "<strong>QuadFind</strong> &middot; Campus Lost &amp; Found Directory &middot; Connecting to live sync…";
+          footer.innerHTML = `<strong>QuadFind</strong> &middot; ${escapeHtml(COLLEGE_NAME)} &middot; Connecting to live sync…`;
         } else if (syncMode === "error") {
           pill.classList.add("sync-error");
           text.textContent = "Sync Offline";
@@ -2409,7 +2962,7 @@
           const btn = document.getElementById("bannerSetupBtn");
           if (btn) btn.addEventListener("click", openSyncModal);
           notice.innerHTML = "<strong>Sync offline:</strong> Unable to reach the shared database right now. Check your connection and run <code>supabase_schema.sql</code> in Supabase SQL Editor.";
-          footer.innerHTML = "<strong>QuadFind</strong> &middot; Campus Lost &amp; Found Directory &middot; Live sync unavailable";
+          footer.innerHTML = `<strong>QuadFind</strong> &middot; ${escapeHtml(COLLEGE_NAME)} &middot; Live sync unavailable`;
         } else {
           pill.classList.add("sync-local");
           text.textContent = "Local Mode";
@@ -2419,7 +2972,7 @@
           const btn = document.getElementById("bannerSetupBtn");
           if (btn) btn.addEventListener("click", openSyncModal);
           notice.innerHTML = "<strong>Local storage notice:</strong> Reports are currently saved only in this browser via <code>localStorage</code>. Add your Supabase anon key in <code>index.html</code> (see <code>SETUP_LIVE_SYNC.md</code>) so updates appear on every student's laptop and phone.";
-          footer.innerHTML = "<strong>QuadFind</strong> &middot; Campus Lost &amp; Found Directory &middot; Local mode (this browser only)";
+          footer.innerHTML = `<strong>QuadFind</strong> &middot; ${escapeHtml(COLLEGE_NAME)} &middot; Local mode (this browser only)`;
         }
       }
 
@@ -2488,6 +3041,15 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
         updateSyncUI();
         renderItems();
         if (activeView === "locations") renderLocations();
+
+        if (!deepLinkHandled) {
+          deepLinkHandled = true;
+          const params = new URLSearchParams(window.location.search);
+          const linkedId = params.get("item");
+          if (linkedId && items.some((i) => i.id === linkedId)) {
+            openDetailModal(linkedId);
+          }
+        }
 
         if (openItemId && !isInitial) {
           const stillExists = items.some((i) => i.id === openItemId);
@@ -2864,7 +3426,10 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
               : `<div class="card-media-icon" aria-hidden="true">${CATEGORY_ICONS[item.category] || CATEGORY_ICONS.other}</div>`;
 
             let rightFlag = "";
-            if (item.claims && item.claims.length > 0 && item.status !== "returned") {
+            const matchHits = findPossibleMatches(item, items);
+            if (matchHits.length > 0 && item.status !== "returned") {
+              rightFlag = `<span class="card-flag match">Possible match</span>`;
+            } else if (item.claims && item.claims.length > 0 && item.status !== "returned") {
               rightFlag = `<span class="card-flag">${item.claims.length} ${item.claims.length === 1 ? "claim" : "claims"}</span>`;
             } else if (item.reward && item.status === "lost") {
               rightFlag = `<span class="card-flag reward">Reward</span>`;
@@ -2991,6 +3556,7 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           document.body.style.overflow = "";
         }
         if (id === "detailModal") openItemId = null;
+        if (id === "reportModal") editingItemId = null;
       }
 
       // Report Modal Logic
@@ -3009,7 +3575,7 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           foundBtn.setAttribute("aria-checked", "false");
           custodyGroup.hidden = true;
           rewardGroup.hidden = false;
-          submitBtn.textContent = "Post Lost Report";
+          submitBtn.textContent = editingItemId ? "Save Changes" : "Post Lost Report";
         } else {
           foundBtn.classList.add("active-found");
           foundBtn.setAttribute("aria-checked", "true");
@@ -3017,18 +3583,60 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           lostBtn.setAttribute("aria-checked", "false");
           custodyGroup.hidden = false;
           rewardGroup.hidden = true;
-          submitBtn.textContent = "Post Found Item";
+          submitBtn.textContent = editingItemId ? "Save Changes" : "Post Found Item";
         }
       }
 
-      function openReportModal(defaultType = "lost") {
+      function openReportModal(defaultType = "lost", itemToEdit = null) {
         const form = document.getElementById("reportForm");
         form.reset();
         form.querySelectorAll(".invalid").forEach((g) => g.classList.remove("invalid"));
-        document.getElementById("itemDate").value = daysAgoISO(0);
         document.getElementById("itemDate").max = daysAgoISO(0);
         clearSelectedPhoto();
-        setReportType(defaultType);
+
+        const pinGroup = document.getElementById("reportPinGroup");
+        const modalTitle = document.getElementById("reportModalTitle");
+
+        if (itemToEdit) {
+          editingItemId = itemToEdit.id;
+          modalTitle.textContent = `Edit Report ${itemToEdit.id}`;
+          pinGroup.hidden = true;
+          const editType = itemToEdit.status === "found" ? "found" : "lost";
+          setReportType(editType);
+
+          document.getElementById("itemTitle").value = itemToEdit.title || "";
+          document.getElementById("itemCategory").value = itemToEdit.category || "other";
+          document.getElementById("itemDate").value = itemToEdit.date || daysAgoISO(0);
+          document.getElementById("itemLocation").value = LOCATIONS.includes(itemToEdit.location)
+            ? itemToEdit.location
+            : LOCATIONS[LOCATIONS.length - 1];
+          document.getElementById("itemSpot").value = itemToEdit.spot || "";
+          if (itemToEdit.custody) {
+            const custodyEl = document.getElementById("itemCustody");
+            if ([...custodyEl.options].some((o) => o.value === itemToEdit.custody)) {
+              custodyEl.value = itemToEdit.custody;
+            }
+          }
+          document.getElementById("itemReward").value = itemToEdit.reward || "";
+          document.getElementById("itemDesc").value = itemToEdit.description || "";
+          document.getElementById("contactName").value = itemToEdit.contactName || "";
+          document.getElementById("contactEmail").value = itemToEdit.contactEmail || "";
+          if (itemToEdit.photo) {
+            uploadedPhotoData = itemToEdit.photo;
+            const prev = document.getElementById("photoPreview");
+            prev.src = uploadedPhotoData;
+            prev.hidden = false;
+            document.getElementById("removePhotoBtn").hidden = false;
+            document.getElementById("photoHint").textContent = "Current photo attached";
+          }
+        } else {
+          editingItemId = null;
+          modalTitle.textContent = "Report an Item";
+          pinGroup.hidden = false;
+          document.getElementById("itemDate").value = daysAgoISO(0);
+          setReportType(defaultType);
+        }
+
         openModal("reportModal");
         setTimeout(() => document.getElementById("itemTitle").focus(), 60);
       }
@@ -3100,6 +3708,8 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
         const description = document.getElementById("itemDesc").value.trim();
         const contactName = document.getElementById("contactName").value.trim();
         const contactEmail = document.getElementById("contactEmail").value.trim();
+        const rawPin = document.getElementById("itemPin").value.trim();
+        const isEditing = Boolean(editingItemId);
 
         const checks = [
           ["title", title.length >= 2],
@@ -3108,6 +3718,9 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           ["contactName", contactName.length >= 2],
           ["contactEmail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)]
         ];
+        if (!isEditing) {
+          checks.push(["pin", /^\d{4,6}$/.test(rawPin)]);
+        }
 
         let valid = true;
         checks.forEach(([field, ok]) => {
@@ -3119,8 +3732,82 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
         if (!valid) return;
 
         const now = Date.now();
+        const submitBtn = document.getElementById("submitReportBtn");
+        const prevBtnText = submitBtn.textContent;
+
+        // EDIT EXISTING REPORT
+        if (isEditing) {
+          const existing = items.find((i) => i.id === editingItemId);
+          if (!existing) {
+            closeModal("reportModal");
+            editingItemId = null;
+            return;
+          }
+          const updatedItem = {
+            ...existing,
+            status: existing.status === "returned" ? "returned" : status,
+            title,
+            category,
+            location,
+            spot,
+            date,
+            description,
+            custody,
+            reward,
+            contactName,
+            contactEmail,
+            photo: uploadedPhotoData,
+            updatedAt: now
+          };
+
+          if (syncMode === "live" && sbClient) {
+            isSaving = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Saving…";
+            try {
+              const row = itemToRow(updatedItem, false);
+              const { error } = await sbClient
+                .from(SUPABASE_TABLE)
+                .update(row)
+                .eq("id", existing.id);
+              if (error) throw error;
+              await fetchRemoteItems(false);
+              editingItemId = null;
+              closeModal("reportModal");
+              openDetailModal(existing.id);
+              showToast(`Updated report ${existing.id} live for everyone.`);
+            } catch (err) {
+              console.error("Edit failed:", err);
+              showToast("Could not save changes. Check your connection and try again.");
+            } finally {
+              isSaving = false;
+              submitBtn.disabled = false;
+              submitBtn.textContent = prevBtnText;
+            }
+            return;
+          }
+
+          if (hasCloudConfig()) {
+            showToast("Live database is not connected right now. Please try again in a moment.");
+            return;
+          }
+
+          const idx = items.findIndex((i) => i.id === existing.id);
+          if (idx !== -1) items[idx] = updatedItem;
+          saveItems();
+          editingItemId = null;
+          closeModal("reportModal");
+          renderItems();
+          openDetailModal(existing.id);
+          showToast(`Updated report ${existing.id} locally.`);
+          return;
+        }
+
+        // CREATE NEW REPORT
+        const newId = nextRefId();
+        const pinHash = await hashItemPin(newId, rawPin);
         const newItem = {
-          id: nextRefId(),
+          id: newId,
           status,
           title,
           category,
@@ -3134,28 +3821,38 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           contactEmail,
           photo: uploadedPhotoData,
           claims: [],
+          pinHash,
           userCreated: true,
           createdAt: now,
           updatedAt: now
         };
-
-        const submitBtn = document.getElementById("submitReportBtn");
-        const prevBtnText = submitBtn.textContent;
 
         if (syncMode === "live" && sbClient) {
           isSaving = true;
           submitBtn.disabled = true;
           submitBtn.textContent = "Publishing…";
           try {
-            const { error } = await sbClient
+            let { error } = await sbClient
               .from(SUPABASE_TABLE)
-              .insert(itemToRow(newItem));
+              .insert(itemToRow(newItem, true));
+            if (error && (error.code === "PGRST204" || String(error.message || "").includes("pin_hash"))) {
+              schemaHasPinHash = false;
+              ({ error } = await sbClient
+                .from(SUPABASE_TABLE)
+                .insert(itemToRow(newItem, false)));
+              showToast("Note: run updated supabase_schema.sql to enable per-report PINs.");
+            }
             if (error) throw error;
             await fetchRemoteItems(false);
             closeModal("reportModal");
             resetFilters();
             switchView("browse");
-            showToast(`${status === "lost" ? "Lost" : "Found"} report ${newItem.id} published live for all students.`);
+            const matches = findPossibleMatches(newItem, items);
+            if (matches.length > 0) {
+              showToast(`${newItem.id} posted live — ${matches.length} possible match${matches.length > 1 ? "es" : ""} found!`);
+            } else {
+              showToast(`${status === "lost" ? "Lost" : "Found"} report ${newItem.id} published live for all students.`);
+            }
           } catch (err) {
             console.error("Publish failed:", err);
             showToast("Could not publish to live database. Check your connection and try again.");
@@ -3211,6 +3908,34 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           `
             : "";
 
+        const possibleMatches = findPossibleMatches(item, items);
+        const matchesHtml =
+          possibleMatches.length > 0
+            ? `
+            <div class="matches-box">
+              <h4>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                Possible ${item.status === "lost" ? "Found" : "Lost"} Matches (${possibleMatches.length})
+              </h4>
+              <div class="match-list">
+                ${possibleMatches
+                  .map(
+                    ({ item: m, score }) => `
+                    <button type="button" class="match-item" data-open-match-id="${escapeHtml(m.id)}">
+                      <div>
+                        <div class="match-item-title">${escapeHtml(m.title)}</div>
+                        <div class="match-item-meta">${escapeHtml(statusLabel(m.status))} &middot; ${escapeHtml(m.location)} &middot; ${escapeHtml(formatDisplayDate(m.date))}</div>
+                      </div>
+                      <span class="match-score">${score}% match</span>
+                    </button>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `
+            : "";
+
         const actionLabel =
           item.status === "found"
             ? "Claim This Item"
@@ -3240,6 +3965,19 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
             ${item.reward && item.status === "lost" ? `<span class="card-flag reward">Reward: ${escapeHtml(item.reward)}</span>` : ""}
           </div>
           <p class="detail-desc">${escapeHtml(item.description)}</p>
+
+          <div class="detail-utility-bar">
+            <button type="button" class="btn btn-secondary btn-sm" id="shareItemBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+              Share Link
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="qrPosterBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>
+              QR Poster
+            </button>
+          </div>
+
+          ${matchesHtml}
 
           <div class="detail-meta-grid">
             <div>
@@ -3280,7 +4018,7 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
               </div>
               <div class="form-group">
                 <label class="form-label" for="claimEmail">Your email *</label>
-                <input type="email" id="claimEmail" class="form-control" required maxlength="80" placeholder="you@university.edu" />
+                <input type="email" id="claimEmail" class="form-control" required maxlength="80" placeholder="rollno@iiitvadodara.ac.in" />
               </div>
               <div class="form-group full">
                 <label class="form-label" for="claimNote">Verification clue / pickup note *</label>
@@ -3298,8 +4036,10 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
               ${
                 item.status !== "returned"
                   ? `<button type="button" class="btn btn-primary btn-sm" id="toggleClaimBtn">${actionLabel}</button>
+                     <button type="button" class="btn btn-secondary btn-sm" id="editItemBtn">Edit</button>
                      <button type="button" class="btn btn-secondary btn-sm" id="markReturnedBtn">Mark as Reunited</button>`
-                  : `<button type="button" class="btn btn-secondary btn-sm" id="reopenBtn">Reopen as Found</button>`
+                  : `<button type="button" class="btn btn-secondary btn-sm" id="editItemBtn">Edit</button>
+                     <button type="button" class="btn btn-secondary btn-sm" id="reopenBtn">Reopen as Found</button>`
               }
             </div>
             <div class="detail-actions-right">
@@ -3313,6 +4053,22 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           toggleBookmark(item.id);
           openDetailModal(item.id);
         });
+        document.getElementById("shareItemBtn").addEventListener("click", () => shareItemLink(item));
+        document.getElementById("qrPosterBtn").addEventListener("click", () => openPosterModal(item));
+
+        body.querySelectorAll("[data-open-match-id]").forEach((btn) => {
+          btn.addEventListener("click", () => openDetailModal(btn.dataset.openMatchId));
+        });
+
+        const editItemBtn = document.getElementById("editItemBtn");
+        if (editItemBtn) {
+          editItemBtn.addEventListener("click", () => {
+            requestAuthorizedAction(item, `edit ${item.id}`, () => {
+              closeModal("detailModal");
+              openReportModal(item.status === "found" ? "found" : "lost", item);
+            });
+          });
+        }
 
         const toggleClaimBtn = document.getElementById("toggleClaimBtn");
         if (toggleClaimBtn) {
@@ -3389,61 +4145,101 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
 
         const markReturnedBtn = document.getElementById("markReturnedBtn");
         if (markReturnedBtn) {
-          markReturnedBtn.addEventListener("click", async () => {
-            if (isSaving) return;
-            if (syncMode === "live" && sbClient) {
-              isSaving = true;
-              markReturnedBtn.disabled = true;
-              try {
-                const { error } = await sbClient
-                  .from(SUPABASE_TABLE)
-                  .update({ status: "returned", updated_at: Date.now() })
-                  .eq("id", item.id);
-                if (error) throw error;
-                await fetchRemoteItems(false);
-                showToast(`${item.id} marked as reunited for everyone.`);
-              } catch (err) {
-                console.error("Status update failed:", err);
-                showToast("Could not update status. Please try again.");
-              } finally {
-                isSaving = false;
-                markReturnedBtn.disabled = false;
+          markReturnedBtn.addEventListener("click", () => {
+            requestAuthorizedAction(item, `mark ${item.id} as reunited`, async () => {
+              if (isSaving) return;
+              if (syncMode === "live" && sbClient) {
+                isSaving = true;
+                markReturnedBtn.disabled = true;
+                try {
+                  const { error } = await sbClient
+                    .from(SUPABASE_TABLE)
+                    .update({ status: "returned", updated_at: Date.now() })
+                    .eq("id", item.id);
+                  if (error) throw error;
+                  await fetchRemoteItems(false);
+                  showToast(`${item.id} marked as reunited for everyone.`);
+                } catch (err) {
+                  console.error("Status update failed:", err);
+                  showToast("Could not update status. Please try again.");
+                } finally {
+                  isSaving = false;
+                  markReturnedBtn.disabled = false;
+                }
+                return;
               }
-              return;
-            }
-            if (hasCloudConfig()) {
-              showToast("Live database is offline. Please try again in a moment.");
-              return;
-            }
-            item.status = "returned";
-            saveItems();
-            renderItems();
-            openDetailModal(item.id);
-            showToast(`${item.id} marked as reunited.`);
+              if (hasCloudConfig()) {
+                showToast("Live database is offline. Please try again in a moment.");
+                return;
+              }
+              item.status = "returned";
+              saveItems();
+              renderItems();
+              openDetailModal(item.id);
+              showToast(`${item.id} marked as reunited.`);
+            });
           });
         }
 
         const reopenBtn = document.getElementById("reopenBtn");
         if (reopenBtn) {
-          reopenBtn.addEventListener("click", async () => {
+          reopenBtn.addEventListener("click", () => {
+            requestAuthorizedAction(item, `reopen ${item.id}`, async () => {
+              if (isSaving) return;
+              if (syncMode === "live" && sbClient) {
+                isSaving = true;
+                reopenBtn.disabled = true;
+                try {
+                  const { error } = await sbClient
+                    .from(SUPABASE_TABLE)
+                    .update({ status: "found", updated_at: Date.now() })
+                    .eq("id", item.id);
+                  if (error) throw error;
+                  await fetchRemoteItems(false);
+                  showToast(`${item.id} reopened for everyone.`);
+                } catch (err) {
+                  console.error("Reopen failed:", err);
+                  showToast("Could not reopen listing. Please try again.");
+                } finally {
+                  isSaving = false;
+                  reopenBtn.disabled = false;
+                }
+                return;
+              }
+              if (hasCloudConfig()) {
+                showToast("Live database is offline. Please try again in a moment.");
+                return;
+              }
+              item.status = "found";
+              saveItems();
+              renderItems();
+              openDetailModal(item.id);
+              showToast(`${item.id} reopened.`);
+            });
+          });
+        }
+
+        document.getElementById("deleteItemBtn").addEventListener("click", () => {
+          requestAuthorizedAction(item, `delete ${item.id}`, async () => {
             if (isSaving) return;
             if (syncMode === "live" && sbClient) {
               isSaving = true;
-              reopenBtn.disabled = true;
               try {
                 const { error } = await sbClient
                   .from(SUPABASE_TABLE)
-                  .update({ status: "found", updated_at: Date.now() })
+                  .delete()
                   .eq("id", item.id);
                 if (error) throw error;
+                bookmarks.delete(item.id);
+                saveBookmarks();
+                closeModal("detailModal");
                 await fetchRemoteItems(false);
-                showToast(`${item.id} reopened for everyone.`);
+                showToast(`Removed listing ${item.id} for all students.`);
               } catch (err) {
-                console.error("Reopen failed:", err);
-                showToast("Could not reopen listing. Please try again.");
+                console.error("Delete failed:", err);
+                showToast("Could not delete listing. Please try again.");
               } finally {
                 isSaving = false;
-                reopenBtn.disabled = false;
               }
               return;
             }
@@ -3451,50 +4247,14 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
               showToast("Live database is offline. Please try again in a moment.");
               return;
             }
-            item.status = "found";
+            items = items.filter((entry) => entry.id !== item.id);
+            bookmarks.delete(item.id);
             saveItems();
+            saveBookmarks();
+            closeModal("detailModal");
             renderItems();
-            openDetailModal(item.id);
-            showToast(`${item.id} reopened.`);
+            showToast(`Removed listing ${item.id}.`);
           });
-        }
-
-        document.getElementById("deleteItemBtn").addEventListener("click", async () => {
-          if (isSaving) return;
-          if (syncMode === "live" && sbClient) {
-            const ok = window.confirm(`Delete ${item.id} ("${item.title}") for ALL students? This cannot be undone.`);
-            if (!ok) return;
-            isSaving = true;
-            try {
-              const { error } = await sbClient
-                .from(SUPABASE_TABLE)
-                .delete()
-                .eq("id", item.id);
-              if (error) throw error;
-              bookmarks.delete(item.id);
-              saveBookmarks();
-              closeModal("detailModal");
-              await fetchRemoteItems(false);
-              showToast(`Removed listing ${item.id} for all students.`);
-            } catch (err) {
-              console.error("Delete failed:", err);
-              showToast("Could not delete listing. Please try again.");
-            } finally {
-              isSaving = false;
-            }
-            return;
-          }
-          if (hasCloudConfig()) {
-            showToast("Live database is offline. Please try again in a moment.");
-            return;
-          }
-          items = items.filter((entry) => entry.id !== item.id);
-          bookmarks.delete(item.id);
-          saveItems();
-          saveBookmarks();
-          closeModal("detailModal");
-          renderItems();
-          showToast(`Removed listing ${item.id}.`);
         });
 
         if (!silentRefresh) openModal("detailModal");
@@ -3677,25 +4437,35 @@ const SUPABASE_ANON_KEY = "paste-your-anon-key-here";</pre>
           }
         });
 
-        // Restore demo data
-        document.getElementById("resetDemoBtn").addEventListener("click", async () => {
+        // PIN modal form
+        document.getElementById("pinForm").addEventListener("submit", handlePinSubmit);
+
+        // Printable QR poster actions
+        document.getElementById("posterPrintBtn").addEventListener("click", () => window.print());
+        document.getElementById("posterCopyLinkBtn").addEventListener("click", () => {
+          const item = items.find((i) => i.id === currentPosterItemId);
+          if (item) shareItemLink(item);
+        });
+
+        // Restore demo data (protected by Admin PIN in live mode)
+        document.getElementById("resetDemoBtn").addEventListener("click", () => {
           if (syncMode === "live" && sbClient) {
-            const ok = window.confirm("Add the 12 sample campus listings into the LIVE shared database for all students?");
-            if (!ok) return;
-            try {
-              const now = Date.now();
-              const rows = createSeedItems().map((seed) => itemToRow({ ...seed, updatedAt: now }));
-              const { error } = await sbClient
-                .from(SUPABASE_TABLE)
-                .upsert(rows, { onConflict: "id" });
-              if (error) throw error;
-              await fetchRemoteItems(false);
-              resetFilters();
-              showToast("Sample campus listings added to live board.");
-            } catch (err) {
-              console.error("Seed failed:", err);
-              showToast("Could not add sample items to live database.");
-            }
+            requestAuthorizedAction(null, "restore the 12 sample listings to the live board", async () => {
+              try {
+                const now = Date.now();
+                const rows = createSeedItems().map((seed) => itemToRow({ ...seed, updatedAt: now }, false));
+                const { error } = await sbClient
+                  .from(SUPABASE_TABLE)
+                  .upsert(rows, { onConflict: "id" });
+                if (error) throw error;
+                await fetchRemoteItems(false);
+                resetFilters();
+                showToast("Sample campus listings added to live board.");
+              } catch (err) {
+                console.error("Seed failed:", err);
+                showToast("Could not add sample items to live database.");
+              }
+            }, true);
             return;
           }
           if (hasCloudConfig()) {
