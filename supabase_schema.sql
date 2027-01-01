@@ -1,4 +1,5 @@
--- Run this once inside Supabase Dashboard -> SQL Editor -> New query -> Run
+-- Run this in Supabase Dashboard -> SQL Editor -> New query -> Run
+-- Safe to run on both new and existing QuadFind databases.
 
 create table if not exists public.quadfind_items (
   id text primary key,
@@ -15,10 +16,15 @@ create table if not exists public.quadfind_items (
   contact_email text not null,
   photo text not null default '' check (char_length(photo) <= 600000),
   claims jsonb not null default '[]'::jsonb,
+  pin_hash text not null default '',
   user_created boolean not null default true,
   created_at bigint not null,
   updated_at bigint not null
 );
+
+-- Upgrade existing table to support per-report Edit/Delete PINs
+alter table public.quadfind_items
+  add column if not exists pin_hash text not null default '';
 
 alter table public.quadfind_items enable row level security;
 
